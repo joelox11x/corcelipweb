@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corcelip S.A.C. — Gestión Integral de Residuos</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1a7c4a;--green-2:#2ea566;--green-3:#e8f5ed;--green-4:#0f4f2e;
+  --teal:#0d8c6e;--teal-light:#e0f5ef;
+  --stone:#f7f6f2;--stone-2:#eeece6;--stone-3:#d6d3c8;
+  --text-dark:#181a18;--text-mid:#47514a;--text-light:#7a8a7e;
+  --white:#fff;--r:14px;--r-lg:22px;
+  --shadow:0 2px 24px rgba(0,0,0,.07);--shadow-md:0 6px 36px rgba(0,0,0,.11);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text-dark);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:none}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--stone)}
+::-webkit-scrollbar-thumb{background:var(--green-2);border-radius:3px}
+
+/* NAV - HEADER MÁS ALTO */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.09)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:85px}
+.logo{display:flex;align-items:center;gap:11px;cursor:pointer}
+.logo-img{height:60px;width:auto;object-fit:contain;display:block}
+.nav-links{display:flex;gap:2px;list-style:none;align-items:center}
+.nav-links li a{font-size:13.5px;font-weight:500;color:var(--text-mid);padding:8px 14px;border-radius:9px;transition:.2s}
+.nav-links li a:hover,.nav-links li a.active{background:var(--green-3);color:var(--green)}
+.nav-cta{background:var(--green)!important;color:white!important;padding:9px 20px!important;border-radius:10px!important;font-weight:600!important}
+.nav-cta:hover{background:var(--green-4)!important;color:white!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border-radius:8px;transition:.2s}
+.hamburger:hover{background:var(--stone)}
+.hamburger span{width:22px;height:2px;background:var(--text-dark);border-radius:2px;transition:.3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:85px;left:0;right:0;background:white;border-bottom:1px solid var(--stone-3);padding:12px 20px 24px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.mobile-menu.open{display:block;animation:slideDown .25s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.mobile-menu a{display:block;font-size:15px;font-weight:500;color:var(--text-dark);padding:13px 4px;border-bottom:1px solid var(--stone-2);transition:.2s}
+.mobile-menu a:hover{color:var(--green);padding-left:10px}
+.mobile-menu a:last-child{border-bottom:none;color:var(--green);font-weight:600}
+.mobile-menu a.active{color:var(--green)}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* ══ HERO — reducido en altura ══ */
+.hero{
+  position:relative;
+  min-height:80vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding-top:85px;
+}
+
+.hero-bg-photo{
+  position:absolute;inset:0;
+  background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg');
+  background-size:cover;background-position:center;
+  z-index:0;
+}
+.hero-bg-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(120deg,rgba(4,18,9,.88) 0%,rgba(8,35,18,.75) 50%,rgba(4,18,9,.6) 100%);
+  z-index:1;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 3px,rgba(255,255,255,.008) 3px,rgba(255,255,255,.008) 6px);
+  pointer-events:none;z-index:2;
+}
+.hero-inner{
+  position:relative;z-index:3;
+  max-width:1200px;margin:0 auto;
+  padding:40px 28px;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+.hero-text{display:flex;flex-direction:column;gap:0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.11);color:white;font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:50px;margin-bottom:24px;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);width:fit-content}
+.badge-dot{width:7px;height:7px;background:#5dde8a;border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.hero h1{font-size:clamp(2rem,4vw,3.5rem);font-weight:900;line-height:1.05;color:white;margin-bottom:20px;letter-spacing:-1.5px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero h1 .hl{color:#5dde8a}
+.hero-desc{font-size:16px;color:rgba(255,255,255,.85);line-height:1.75;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-stats-row{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.12);padding-top:28px}
+.h-stat{flex:1;padding-right:20px;border-right:1px solid rgba(255,255,255,.1)}
+.h-stat:last-child{border-right:none;padding-right:0;padding-left:20px}
+.h-stat:not(:first-child){padding-left:20px}
+.h-stat-num{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:900;color:#5dde8a;line-height:1;margin-bottom:4px}
+.h-stat-label{font-size:11px;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:.3px}
+.hero-photo-slider{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  max-height:320px;
+  box-shadow:0 24px 80px rgba(0,0,0,.5);
+  border:1.5px solid rgba(255,255,255,.12);
+}
+.hphoto-track{display:flex;transition:transform .7s cubic-bezier(.4,0,.2,1);height:100%}
+.hphoto-slide{min-width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0}
+.hphoto-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,24,12,.55) 0%,transparent 50%)}
+.hphoto-caption{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:rgba(6,24,12,.75);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:12px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.hphoto-cap-ico{width:32px;height:32px;min-width:32px;background:var(--green);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.hphoto-cap-ico svg{width:16px;height:16px;fill:white}
+.hphoto-cap-text strong{font-size:12px;font-weight:700;color:white;display:block;margin-bottom:2px}
+.hphoto-cap-text span{font-size:11px;color:rgba(255,255,255,.65)}
+.hphoto-arrows{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:5}
+.hphoto-arrow{width:32px;height:32px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;backdrop-filter:blur(8px)}
+.hphoto-arrow:hover{background:rgba(255,255,255,.3)}
+.hphoto-arrow svg{width:15px;height:15px;fill:white}
+.hphoto-dots{position:absolute;top:20px;left:20px;display:flex;gap:7px;z-index:5}
+.hphoto-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:.3s;padding:0}
+.hphoto-dot.active{background:white;transform:scale(1.2)}
+.hero-text .hero-badge{animation:slideUp .7s .1s both}
+.hero-text h1{animation:slideUp .7s .2s both}
+.hero-text .hero-desc{animation:slideUp .7s .35s both}
+.hero-text .hero-btns{animation:slideUp .7s .5s both}
+.hero-text .hero-stats-row{animation:slideUp .7s .6s both}
+.hero-photo-slider{animation:slideUp .9s .25s both}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* BTNS */
+.btn-main{background:var(--green-2);color:white;padding:14px 30px;border-radius:var(--r);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:.25s;border:2px solid var(--green-2)}
+.btn-main:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,165,102,.4)}
+.btn-white{background:rgba(255,255,255,.12);color:white;padding:14px 28px;border-radius:var(--r);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:.25s;border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.btn-white:hover{background:rgba(255,255,255,.22);border-color:white}
+.btn-ghost{background:transparent;color:var(--green);padding:13px 26px;border-radius:var(--r);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:.25s;border:2px solid var(--green)}
+.btn-ghost:hover{background:var(--green-3);transform:translateY(-2px)}
+
+/* TICKER */
+.ticker-wrap{background:var(--green);overflow:hidden;height:52px;display:flex;align-items:center;position:relative}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.ticker-wrap::before{left:0;background:linear-gradient(to right,var(--green),transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(to left,var(--green),transparent)}
+.ticker-track{display:flex;align-items:center;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;padding:0 36px;font-size:13px;font-weight:500;color:rgba(255,255,255,.88)}
+.ticker-item strong{font-weight:700;color:white}
+.ticker-sep{color:rgba(255,255,255,.2);padding:0 4px;font-size:20px;font-weight:200}
+.ticker-dot{width:5px;height:5px;background:#5dde8a;border-radius:50%;flex-shrink:0}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION BG */
+.sec-bg{position:relative;overflow:hidden}
+.sec-bg-img{position:absolute;inset:0;background-size:cover;background-position:center;background-attachment:fixed;opacity:.055;pointer-events:none;z-index:0}
+.sec-bg>.section-inner,.sec-bg>div{position:relative;z-index:1}
+section{padding:100px 0}
+.section-inner{max-width:1200px;margin:0 auto;padding:0 28px}
+.sec-tag{display:inline-block;background:var(--green-3);color:var(--green);font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:50px;margin-bottom:14px;letter-spacing:.7px;text-transform:uppercase}
+.sec-title{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--text-dark);margin-bottom:14px;line-height:1.18;letter-spacing:-.6px}
+.sec-desc{font-size:15.5px;color:var(--text-mid);line-height:1.75;max-width:580px}
+.sec-header-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:20px;flex-wrap:wrap}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.diff-visual{position:relative}
+.diff-float{position:absolute;bottom:28px;left:24px;right:24px;background:white;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:16px}
+.diff-float-ico{width:44px;height:44px;min-width:44px;background:var(--green-3);border-radius:11px;display:flex;align-items:center;justify-content:center}
+.diff-float-ico svg{width:22px;height:22px;fill:var(--green)}
+.diff-float-text strong{font-size:14px;font-weight:700;color:var(--text-dark);display:block;margin-bottom:2px}
+.diff-float-text p{font-size:12.5px;color:var(--text-mid)}
+.diff-cards{display:flex;flex-direction:column;gap:16px}
+.diff-card{background:var(--stone);border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start;transition:.25s;border:1.5px solid transparent;cursor:default}
+.diff-card:hover{background:var(--green-3);border-color:rgba(26,124,74,.2);transform:translateX(6px)}
+.diff-num{width:34px;height:34px;min-width:34px;background:var(--green-3);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--green)}
+.diff-card h4{font-size:15px;font-weight:700;margin-bottom:7px;color:var(--text-dark)}
+.diff-card p{font-size:13.5px;color:var(--text-mid);line-height:1.65}
+.diff-slider{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.diff-slider-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.diff-slider-slide{min-width:100%;height:500px;object-fit:cover;display:block;flex-shrink:0}
+.diff-slider-prev,.diff-slider-next{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;backdrop-filter:blur(8px);z-index:4}
+.diff-slider-prev{left:14px}
+.diff-slider-next{right:14px}
+.diff-slider-prev:hover,.diff-slider-next:hover{background:rgba(255,255,255,.42)}
+.diff-slider-prev svg,.diff-slider-next svg{width:18px;height:18px;fill:white}
+.diff-slider-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:4}
+.diff-slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);border:none;cursor:pointer;transition:.3s;padding:0}
+.diff-slider-dot.active{background:white;transform:scale(1.15)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.serv-card{background:white;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);transition:.3s;cursor:default}
+.serv-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md)}
+.serv-img{height:210px;overflow:hidden;position:relative}
+.serv-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.serv-card:hover .serv-img img{transform:scale(1.06)}
+.serv-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,79,46,.5) 0%,transparent 60%)}
+.serv-img-tag{position:absolute;bottom:14px;left:16px;background:white;color:var(--green);font-size:11px;font-weight:700;padding:5px 12px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px}
+.serv-body{padding:26px}
+.serv-body h3{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--text-dark);line-height:1.3}
+.serv-body p{font-size:13.5px;color:var(--text-mid);line-height:1.68}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fleet-card{background:white;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);transition:.3s;border:1px solid var(--stone-3)}
+.fleet-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(26,124,74,.2)}
+.fleet-img{height:230px;overflow:hidden}
+.fleet-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.fleet-card:hover .fleet-img img{transform:scale(1.04)}
+.fleet-body{padding:24px}
+.fleet-tag{background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.fleet-body h3{font-size:16px;font-weight:700;margin-bottom:9px;color:var(--text-dark)}
+.fleet-body p{font-size:13px;color:var(--text-mid);line-height:1.68}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-main{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.about-img-main img{width:100%;height:460px;object-fit:cover;display:block}
+.about-badge{position:absolute;top:28px;right:-18px;background:white;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow-md);min-width:150px;text-align:center}
+.about-badge-num{font-family:'Outfit',sans-serif;font-size:36px;font-weight:900;color:var(--green);line-height:1}
+.about-badge-txt{font-size:12px;color:var(--text-light);margin-top:4px;line-height:1.3}
+.about-content p{font-size:15px;color:var(--text-mid);line-height:1.78;margin-bottom:16px}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.mv-box{background:var(--stone);border-radius:var(--r);padding:22px}
+.mv-ico{width:38px;height:38px;background:var(--green-3);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.mv-ico svg{width:19px;height:19px;fill:var(--green)}
+.mv-box h4{font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:8px}
+.mv-box p{font-size:13px;color:var(--text-mid);line-height:1.65}
+.clients-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.client-card{background:white;border-radius:var(--r-lg);padding:34px 24px;text-align:center;box-shadow:var(--shadow);transition:.3s;border:1.5px solid transparent}
+.client-card:hover{border-color:var(--green);transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.client-ico{width:66px;height:66px;background:var(--green-3);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.client-ico svg{width:32px;height:32px;fill:var(--green)}
+.client-card h3{font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:9px;line-height:1.35}
+.client-card p{font-size:13px;color:var(--text-mid);line-height:1.65}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.c-item{display:flex;gap:16px;margin-bottom:26px;align-items:flex-start}
+.c-ico{width:44px;height:44px;min-width:44px;background:var(--green-3);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.c-ico svg{width:20px;height:20px;fill:var(--green)}
+.c-item-label{font-size:12px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.c-item a,.c-item p{font-size:15px;color:var(--text-dark);font-weight:500;line-height:1.4}
+.c-item a{transition:.2s}
+.c-item a:hover{color:var(--green)}
+.form-row{margin-bottom:18px}
+.form-row label{display:block;font-size:13px;font-weight:600;color:var(--text-mid);margin-bottom:7px}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid var(--stone-3);border-radius:var(--r);font-size:14.5px;font-family:'DM Sans',sans-serif;color:var(--text-dark);background:white;transition:.2s;outline:none}
+.form-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,124,74,.1)}
+.form-input::placeholder{color:var(--text-light)}
+textarea.form-input{resize:vertical;min-height:120px}
+.form-row-double{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.btn-submit{width:100%;background:var(--green);color:white;padding:14px;border-radius:var(--r);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:.25s;border:2px solid var(--green)}
+.btn-submit:hover{background:var(--green-4);border-color:var(--green-4);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,124,74,.3)}
+.form-success{display:none;background:var(--green-3);border:1px solid rgba(26,124,74,.25);border-radius:var(--r);padding:16px 20px;color:var(--green);font-size:14px;font-weight:500;text-align:center;margin-top:16px}
+.social-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.social-btn{display:flex;align-items:center;gap:8px;background:var(--stone);color:var(--text-mid);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;transition:.2s;border:1px solid var(--stone-3)}
+.social-btn:hover{background:var(--green-3);color:var(--green);border-color:rgba(26,124,74,.2)}
+.social-btn svg{width:17px;height:17px}
+.page-header{margin-top:85px;min-height:240px;position:relative;overflow:hidden;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+.page-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,32,16,.6),rgba(15,79,46,.85))}
+.page-header-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:44px 28px}
+.page-header-content .sec-tag{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)}
+.page-header-content h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:white;letter-spacing:-1px;line-height:1.1;margin-top:10px}
+.page-header-content p{color:rgba(255,255,255,.8);font-size:15px;margin-top:10px;max-width:560px;line-height:1.65}
+.map-bar{background:var(--green-4);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.map-bar-left{display:flex;align-items:center;gap:14px}
+.map-bar-ico{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.map-bar-ico svg{width:20px;height:20px;fill:white}
+.map-bar-text strong{display:block;font-size:14px;font-weight:700;color:white;margin-bottom:2px}
+.map-bar-text p{font-size:13px;color:rgba(255,255,255,.75)}
+.map-bar-link{background:rgba(255,255,255,.14);color:white;border:1px solid rgba(255,255,255,.3);padding:10px 20px;border-radius:10px;font-size:13.5px;font-weight:600;transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.map-bar-link:hover{background:rgba(255,255,255,.24)}
+.global-map{width:100%;height:420px;display:block}
+.global-map iframe{width:100%;height:100%;border:none;display:block}
+.cta-band{position:relative;overflow:hidden;padding:80px 0}
+.cta-band-bg{position:absolute;inset:0;background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/x-treme_Corcelip_web-1024x745-2.jpg');background-size:cover;background-position:center;filter:brightness(.35) saturate(.7)}
+.cta-band-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,32,16,.78) 0%,rgba(15,79,46,.65) 100%)}
+.cta-band-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");opacity:.22;pointer-events:none}
+.cta-band-lines{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 4px,rgba(255,255,255,.013) 4px,rgba(255,255,255,.013) 8px);pointer-events:none}
+.cta-band-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 28px;text-align:center}
+.cta-band-inner h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:white;margin-bottom:14px;letter-spacing:-.6px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.cta-band-inner p{font-size:16px;color:rgba(255,255,255,.82);margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.72}
+.cta-band-inner .badge-top{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);font-size:12px;font-weight:600;padding:6px 16px;border-radius:50px;margin-bottom:22px;border:1px solid rgba(255,255,255,.2)}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-btn-primary{background:var(--green-2);color:white;padding:15px 32px;border-radius:var(--r);font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:.25s;border:2px solid var(--green-2)}
+.cta-btn-primary:hover{background:white;color:var(--green);border-color:white;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cta-btn-secondary{background:rgba(255,255,255,.1);color:white;padding:15px 28px;border-radius:var(--r);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:.25s;border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.cta-btn-secondary:hover{background:rgba(255,255,255,.2);border-color:white}
+.cta-stats{display:flex;justify-content:center;gap:48px;margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+.cta-stat-num{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;color:#5dde8a;line-height:1;margin-bottom:5px}
+.cta-stat-label{font-size:12px;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:.3px}
+
+/* ══ FOOTER — LOGO ORIGINAL SIN FILTROS ══ */
+footer{position:relative;overflow:hidden;color:white}
+.footer-bg{position:absolute;inset:0;background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg');background-size:cover;background-position:center;filter:brightness(.45) saturate(.75)}
+.footer-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,32,16,.72) 0%,rgba(15,79,46,.62) 100%)}
+.footer-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");opacity:.18;pointer-events:none;z-index:1}
+.footer-inner{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:56px 28px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.footer-logo-wrap{margin-bottom:18px;display:block}
+/* Logo original: sin filtros, colores normales */
+.footer-logo-img{height:54px;width:auto;max-width:200px;object-fit:contain;display:block;background:transparent}
+.footer-brand > p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.78;margin-bottom:24px;max-width:320px}
+.fci{display:flex;align-items:flex-start;gap:10px;margin-bottom:13px}
+.fci svg{width:16px;height:16px;fill:rgba(255,255,255,.6);margin-top:3px;flex-shrink:0}
+.fci a,.fci span{font-size:13.5px;color:rgba(255,255,255,.75);transition:.2s;line-height:1.45}
+.fci a:hover{color:white}
+.footer-right{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.footer-social-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.1px;margin-bottom:6px;margin-top:8px}
+.footer-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.12);padding:18px 28px;max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:12.5px;color:rgba(255,255,255,.38)}
+.footer-social{display:flex;gap:10px}
+.fsoc{width:34px;height:34px;background:rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.fsoc:hover{background:rgba(255,255,255,.24)}
+.fsoc svg{width:16px;height:16px;fill:white}
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:900;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);transition:.3s}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.6)}
+.wa-float svg{width:28px;height:28px;fill:white}
+.wa-tooltip{position:absolute;right:62px;top:50%;transform:translateY(-50%);background:var(--text-dark);color:white;font-size:12px;font-weight:500;padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.wa-float:hover .wa-tooltip{opacity:1}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up.delay-1{transition-delay:.1s}
+.fade-up.delay-2{transition-delay:.2s}
+.fade-up.delay-3{transition-delay:.3s}
+@media(max-width:1024px){
+  .diff-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .services-grid,.fleet-grid{grid-template-columns:1fr 1fr}
+  .clients-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr;gap:36px}
+  .about-badge{right:12px}
+  .global-map{height:340px}
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-photo-slider{max-width:560px;margin:0 auto;aspect-ratio:4/3}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:70px 0}
+  .services-grid,.fleet-grid,.clients-grid{grid-template-columns:1fr}
+  .form-row-double{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .mv-grid{grid-template-columns:1fr}
+  .about-badge{display:none}
+  .wa-float{bottom:20px;right:20px}
+  .sec-header-row{flex-direction:column;align-items:flex-start;margin-bottom:40px}
+  .map-bar{flex-direction:column;align-items:flex-start}
+  .global-map{height:260px}
+  .sec-bg-img{background-attachment:scroll}
+  .hero-stats-row{flex-wrap:wrap}
+  .h-stat{flex:1 1 45%;padding:0 0 16px;border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .h-stat:last-child{border-bottom:none}
+  .cta-stats{gap:28px}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column}
+  .btn-main,.btn-white{width:100%;justify-content:center}
+  .cta-btns{flex-direction:column;align-items:center}
+  .ticker-item{padding:0 22px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV (HEADER MÁS ALTO) -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('inicio')">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/04/logo_corcelip-1.jpg" alt="Corcelip" class="logo-img">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showPage('inicio');return false">Inicio</a></li>
+      <li><a href="#" onclick="showPage('nosotros');return false">Nosotros</a></li>
+      <li><a href="#" onclick="showPage('servicios');return false">Servicios</a></li>
+      <li><a href="#" onclick="showPage('flota');return false">Flota</a></li>
+      <li><a href="#" onclick="showPage('clientes');return false">Clientes</a></li>
+      <li><a href="#" onclick="showPage('registros');return false">Registros</a></li>
+      <li><a href="#" class="nav-cta" onclick="showPage('contacto');return false">Contacto</a></li>
+    </ul>
+    <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('inicio');return false">Inicio</a>
+  <a href="#" onclick="showPage('nosotros');return false">Nosotros</a>
+  <a href="#" onclick="showPage('servicios');return false">Servicios</a>
+  <a href="#" onclick="showPage('flota');return false">Flota</a>
+  <a href="#" onclick="showPage('clientes');return false">Clientes</a>
+  <a href="#" onclick="showPage('registros');return false">Registros</a>
+  <a href="#" onclick="showPage('contacto');return false">Contacto →</a>
+</div>
+
+<!-- ══ INICIO (HERO REDUCIDO) ══ -->
+<div class="page active" id="page-inicio">
+  <div class="hero">
+    <div class="hero-bg-photo"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><span class="badge-dot"></span>Especialistas desde 2011 · Lima, Perú</div>
+        <h1>Gestión integral de<br><span class="hl">residuos sólidos</span><br>con propósito</h1>
+        <p class="hero-desc">Implementamos tecnología avanzada con rutas GPS optimizadas y personal certificado para garantizar el más alto estándar ambiental en cada operación.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-main" onclick="showPage('servicios');return false">Ver servicios</a>
+          <a href="#" class="btn-white" onclick="showPage('contacto');return false">Cotizar ahora</a>
+        </div>
+        <div class="hero-stats-row">
+          <div class="h-stat"><div class="h-stat-num">+13</div><div class="h-stat-label">Años de experiencia</div></div>
+          <div class="h-stat"><div class="h-stat-num">24/7</div><div class="h-stat-label">Atención continua</div></div>
+          <div class="h-stat"><div class="h-stat-num">GPS</div><div class="h-stat-label">Toda la flota rastreada</div></div>
+          <div class="h-stat"><div class="h-stat-num">100%</div><div class="h-stat-label">Monitoreo on-line</div></div>
+        </div>
+      </div>
+      <div class="hero-photo-slider">
+        <div class="hphoto-track" id="hphotoTrack">
+          <img class="hphoto-slide" src="http://arqfra-ai.com/wp-content/uploads/2026/04/WhatsApp-Image-2025-02-13-at-4.29.00-PM-1024x668-2.jpeg" alt="Recolección de residuos">
+          <img class="hphoto-slide" src="http://arqfra-ai.com/wp-content/uploads/2026/04/Servicios_Corcelip_transporte-web-1024x652-2.jpg" alt="Flota Corcelip">
+          <img class="hphoto-slide" src="http://arqfra-ai.com/wp-content/uploads/2026/04/SERCICIOS_ni-1-e1703105273433-1.png" alt="Gestión ambiental">
+        </div>
+        <div class="hphoto-overlay"></div>
+        <div class="hphoto-caption">
+          <div class="hphoto-cap-ico"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2s2 2 2 4-2 1-2 1-.5-3-5-3c.67-1 1.34-1.67 2-2z"/></svg></div>
+          <div class="hphoto-cap-text"><strong id="hphoto-cap-title">Recolección eficiente</strong><span id="hphoto-cap-sub">Flota con GPS en tiempo real</span></div>
+        </div>
+        <div class="hphoto-dots"><button class="hphoto-dot active" onclick="hphotoGoTo(0)"></button><button class="hphoto-dot" onclick="hphotoGoTo(1)"></button><button class="hphoto-dot" onclick="hphotoGoTo(2)"></button></div>
+        <div class="hphoto-arrows"><button class="hphoto-arrow" onclick="hphotoSlide(-1)"><svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button><button class="hphoto-arrow" onclick="hphotoSlide(1)"><svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker-wrap"><div class="ticker-track" id="ticker"></div></div>
+  <section class="sec-bg" style="background:white">
+    <div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1542601906897-ecd7aa3abc2c?w=1600&q=80')"></div>
+    <div class="section-inner"><div class="diff-grid"><div class="diff-visual fade-up"><div class="diff-slider" id="diffSlider"><div class="diff-slider-track" id="diffTrack"><img class="diff-slider-slide" src="http://arqfra-ai.com/wp-content/uploads/2026/04/WhatsApp-Image-2025-02-13-at-4.29.00-PM-1024x668-2.jpeg" alt="Gestión ambiental"><img class="diff-slider-slide" src="http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg" alt="Recolección"><img class="diff-slider-slide" src="http://arqfra-ai.com/wp-content/uploads/2026/04/x-treme_Corcelip_web-1024x745-2.jpg" alt="Gestión sostenible"></div><button class="diff-slider-prev" onclick="diffSlide(-1)"><svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button><button class="diff-slider-next" onclick="diffSlide(1)"><svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button><div class="diff-slider-dots"><button class="diff-slider-dot active" onclick="diffGoTo(0)"></button><button class="diff-slider-dot" onclick="diffGoTo(1)"></button><button class="diff-slider-dot" onclick="diffGoTo(2)"></button></div></div><div class="diff-float"><div class="diff-float-ico"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2s2 2 2 4-2 1-2 1-.5-3-5-3c.67-1 1.34-1.67 2-2z"/></svg></div><div class="diff-float-text"><strong>Enfoque sostenible</strong><p>Minimizamos el impacto ambiental en cada operación</p></div></div></div><div class="fade-up delay-1"><span class="sec-tag">¿Por qué elegirnos?</span><h2 class="sec-title">Lo que nos diferencia del resto</h2><p class="sec-desc" style="margin-bottom:28px">Implementamos tecnología avanzada con sostenibilidad ambiental, adaptabilidad y certificaciones que garantizan un servicio de alta calidad.</p><div class="diff-cards"><div class="diff-card"><div class="diff-num">01</div><div><h4>Sistema integrado de servicios y flota</h4><p>Confianza y tranquilidad con flota actualizada y seguimiento GPS en tiempo real en cada unidad.</p></div></div><div class="diff-card"><div class="diff-num">02</div><div><h4>Respuesta inmediata al cliente</h4><p>Atendemos requerimientos con rapidez minimizando tiempos de espera en todo momento.</p></div></div><div class="diff-card"><div class="diff-num">03</div><div><h4>Personal e infraestructura idónea</h4><p>Equipo en constante capacitación con planta en Huachipa, Lurigancho.</p></div></div><div class="diff-card"><div class="diff-num">04</div><div><h4>Atención personalizada 24/7 · 365 días</h4><p>Soporte continuo al sector público y privado sin interrupciones durante todo el año.</p></div></div></div></div></div></div>
+  </section>
+  <section class="sec-bg" style="background:var(--stone)">
+    <div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=80')"></div>
+    <div class="section-inner"><div class="sec-header-row"><div><span class="sec-tag">Nuestros servicios</span><h2 class="sec-title">Soluciones con valor ambiental</h2></div><a href="#" class="btn-ghost" onclick="showPage('servicios');return false">Ver todos →</a></div><div class="services-grid"><div class="serv-card fade-up"><div class="serv-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg" alt="Recolección residuos"><div class="serv-overlay"></div><span class="serv-img-tag">Domiciliario</span></div><div class="serv-body"><h3>Recolección, Transporte y Disposición Final de Residuos Sólidos</h3><p>Compactadoras modernas con GPS por rutas optimizadas para una eficiente recolección domiciliaria.</p></div></div><div class="serv-card fade-up delay-1"><div class="serv-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/SERCICIOS_ni-1-e1703105273433-1.png" alt="Maleza"><div class="serv-overlay"></div><span class="serv-img-tag">Maleza y desmonte</span></div><div class="serv-body"><h3>Recolección de Maleza, Residuos de Construcción y Otros</h3><p>Camiones baranda y volquetes para el sector público y privado atendiendo áreas verdes y zonas de construcción.</p></div></div><div class="serv-card fade-up delay-2"><div class="serv-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/Servicios_Corcelip_transporte-web-1024x652-2.jpg" alt="Sensibilización"><div class="serv-overlay"></div><span class="serv-img-tag">Educación ambiental</span></div><div class="serv-body"><h3>Orientación y Planes de Sensibilización Ambiental</h3><p>Soporte a Municipalidades para el Programa de Segregación en la Fuente cumpliendo metas MINAM y MEF.</p></div></div></div></div>
+  </section>
+  <div class="cta-band"><div class="cta-band-bg"></div><div class="cta-band-overlay"></div><div class="cta-band-grain"></div><div class="cta-band-lines"></div><div class="cta-band-inner"><div class="badge-top"><span class="badge-dot"></span>Disponibles 24 horas · 365 días al año</div><h2>¿Listo para trabajar juntos?</h2><p>Contáctenos y le brindaremos una solución personalizada para la gestión de sus residuos.</p><div class="cta-btns"><a href="#" class="cta-btn-primary" onclick="showPage('contacto');return false"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>Solicitar cotización</a><a href="tel:016988256" class="cta-btn-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>(01) 698-8256</a></div><div class="cta-stats"><div><div class="cta-stat-num">+13</div><div class="cta-stat-label">Años de experiencia</div></div><div><div class="cta-stat-num">GPS</div><div class="cta-stat-label">Flota monitorizada</div></div><div><div class="cta-stat-num">24/7</div><div class="cta-stat-label">Atención continua</div></div><div><div class="cta-stat-num">100%</div><div class="cta-stat-label">Normativa cumplida</div></div></div></div></div>
+</div>
+
+<!-- ══ NOSOTROS, SERVICIOS, FLOTA, CLIENTES, REGISTROS, CONTACTO ══ -->
+<div class="page" id="page-nosotros"><div class="page-header" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg')"><div class="page-header-content"><span class="sec-tag">Quiénes somos</span><h1>Corporación Central Lima Perú S.A.C.</h1><p>Empresa peruana dedicada a la gestión integral de residuos sólidos desde 2011.</p></div></div><section class="sec-bg" style="background:white"><div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80')"></div><div class="section-inner"><div class="about-grid"><div class="about-img-wrap fade-up"><div class="about-img-main"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/WhatsApp-Image-2025-02-13-at-4.29.00-PM-1024x668-2.jpeg" alt="Flota Corcelip"></div><div class="about-badge"><div class="about-badge-num">2011</div><p class="about-badge-txt">Año de<br>fundación</p></div></div><div class="fade-up delay-1"><span class="sec-tag">Nuestra historia</span><h2 class="sec-title">Comprometidos con el medio ambiente</h2><div class="about-content"><p>CORPORACIÓN CENTRAL LIMA PERU SAC – CORCELIP SAC, empresa peruana creada en el año 2011, dedicada a la gestión integral de residuos sólidos a nivel nacional, enfocados en brindar el servicio de recolección, transporte y disposición final de residuos sólidos no peligrosos, limpieza y barrido de calles, ejecución de planes de sensibilización ambiental y asesorías especializadas.</p><p>Contamos con vehículos de última generación equipados con GPS y los accesorios necesarios para el cumplimiento eficiente de la jornada diaria, con permisos del MINAM, MTC y Municipalidades Provinciales. Nuestra planta está en Huachipa – Lurigancho.</p><p>Trabajamos con el sector público y privado, siendo nuestro interés crecer en la gestión de residuos en Lima y provincias. Nuestro objetivo es brindar un servicio de calidad excediendo las expectativas del cliente.</p></div><div class="mv-grid"><div class="mv-box"><div class="mv-ico"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h4>Misión</h4><p>Brindar soluciones integrales basadas en normas ambientales internacionales y tecnología para contribuir con el cuidado del medio ambiente en beneficio de las futuras generaciones.</p></div><div class="mv-box"><div class="mv-ico"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div><h4>Visión</h4><p>Ser la empresa referente en el transporte y recolección de residuos sólidos que aporte una mejora en la calidad de vida de las personas, excediendo sus expectativas.</p></div></div></div></div></div></section></div>
+<div class="page" id="page-servicios"><div class="page-header" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg')"><div class="page-header-content"><span class="sec-tag">Lo que hacemos</span><h1>Nuestros servicios</h1><p>En CORCELIP somos aliados en la búsqueda de soluciones con valor ambiental.</p></div></div><section class="sec-bg" style="background:var(--stone)"><div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1600&q=80')"></div><div class="section-inner"><div class="services-grid"><div class="serv-card fade-up"><div class="serv-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/WhatsApp-Image-2025-02-13-at-4.29.00-PM-1024x668-2.jpeg" alt="Recolección"><div class="serv-overlay"></div><span class="serv-img-tag">Domiciliario</span></div><div class="serv-body"><h3>Recolección de Residuos Sólidos</h3><p>Nuestros colaboradores realizan una adecuada recolección en hogares, lugares públicos y privados, preservando el medio ambiente y la salud pública.</p></div></div><div class="serv-card fade-up delay-1"><div class="serv-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/Servicios_Corcelip_transporte-web-1024x652-2.jpg" alt="Transporte"><div class="serv-overlay"></div><span class="serv-img-tag">Transporte</span></div><div class="serv-body"><h3>Transporte y Disposición Final de Maleza y Residuos Sólidos</h3><p>Realizamos el transporte efectivo hasta el botadero con nuestros camiones compactadores y barandas equipados con GPS integrado.</p></div></div><div class="serv-card fade-up delay-2"><div class="serv-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/SERCICIOS_ni-1-e1703105273433-1.png" alt="Malezas"><div class="serv-overlay"></div><span class="serv-img-tag">Áreas verdes</span></div><div class="serv-body"><h3>Recojo de Malezas</h3><p>Servicio de recolección de malezas con camiones compactadoras o barandas de alta calidad y personal capacitado y experimentado en el rubro.</p></div></div></div></div></section></div>
+<div class="page" id="page-flota"><div class="page-header" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg')"><div class="page-header-content"><span class="sec-tag">Vehículos</span><h1>Nuestra flota</h1><p>Variedad de camiones actualizados, todos con GPS y permisos de las autoridades competentes.</p></div></div><section class="sec-bg" style="background:white"><div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80')"></div><div class="section-inner"><div class="fleet-grid"><div class="fleet-card fade-up"><div class="fleet-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg" alt="Compactadoras"></div><div class="fleet-body"><span class="fleet-tag">Residuos domésticos</span><h3>Camiones Compactadores</h3><p>Vehículos para recolectar y transportar residuos sólidos domésticos, comerciales e industriales. Comprimen los desechos para maximizar la capacidad de carga por viaje.</p></div></div><div class="fleet-card fade-up delay-1"><div class="fleet-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/x-treme_Corcelip_web-1024x745-2.jpg" alt="Baranda X-treme"></div><div class="fleet-body"><span class="fleet-tag">Alta capacidad</span><h3>Camiones Baranda X-Treme</h3><p>Diseñado para transportar gran cantidad de maleza y residuos. Con puertas posteriores abatibles que facilitan la carga y descarga de materiales de manera eficiente.</p></div></div><div class="fleet-card fade-up delay-2"><div class="fleet-img"><img src="http://arqfra-ai.com/wp-content/uploads/2026/04/baranda_Corcelip_web-1024x745-2.jpg" alt="Baranda pequeño"></div><div class="fleet-body"><span class="fleet-tag">Acceso restringido</span><h3>Camiones Baranda</h3><p>Vehículo de menor tamaño para lugares estrechos difíciles de transitar, llegando a cualquier lugar sin problema y manteniendo a la población satisfecha.</p></div></div></div><div style="background:var(--green-3);border-radius:var(--r-lg);padding:36px 40px;margin-top:40px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;border:1px solid rgba(26,124,74,.15)" class="fade-up"><div style="flex:1;min-width:240px"><h3 style="font-size:18px;font-weight:700;margin-bottom:8px;color:var(--green-4)">Toda nuestra flota cuenta con:</h3><p style="font-size:14px;color:var(--text-mid);line-height:1.7">Sistema GPS integrado · Permisos MINAM · Permisos MTC · Autorización Municipal · Mantenimiento preventivo certificado</p></div><a href="#" class="btn-main" onclick="showPage('contacto');return false">Consultar disponibilidad</a></div></div></section></div>
+<div class="page" id="page-clientes"><div class="page-header" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg')"><div class="page-header-content"><span class="sec-tag">Confianza comprobada</span><h1>Nuestros clientes</h1><p>Aliados del sector público y privado que confían en nuestra gestión ambiental.</p></div></div><section class="sec-bg" style="background:var(--stone)"><div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80')"></div><div class="section-inner"><div class="clients-grid"><div class="client-card fade-up"><div class="client-ico"><svg viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></div><h3>Municipalidad Provincial de Ica</h3><p>Recolección y eliminación adecuada de residuos sólidos generados por hogares, empresas e industrias en la provincia de Ica.</p></div><div class="client-card fade-up delay-1"><div class="client-ico"><svg viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></div><h3>Municipalidad Distrital de Santa María de Huachipa</h3><p>Recolección y transporte de residuos sólidos en la zona de operación principal de Corcelip SAC.</p></div><div class="client-card fade-up delay-2"><div class="client-ico"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div><h3>Parque de las Leyendas</h3><p>Gestión de residuos sólidos en el reconocido parque zoológico y botánico, garantizando limpieza y sostenibilidad ambiental.</p></div><div class="client-card fade-up"><div class="client-ico"><svg viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></div><h3>Municipalidad Distrital de El Agustino</h3><p>Recolección y eliminación de residuos sólidos, malezas y desmontes generados por hogares, empresas e industrias.</p></div><div class="client-card fade-up delay-1"><div class="client-ico"><svg viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></div><h3>Municipalidad Distrital de Ate Vitarte</h3><p>Cobertura completa de recolección, transporte y disposición final de residuos sólidos en Lima Este.</p></div><div class="client-card fade-up delay-2"><div class="client-ico"><svg viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></div><h3>Municipalidad Distrital de Villa María del Triunfo</h3><p>Gestión integral de residuos contribuyendo con la salud pública y el medio ambiente del distrito.</p></div></div></div></section></div>
+<div class="page" id="page-registros"><div class="page-header" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg')"><div class="page-header-content"><span class="sec-tag">Transparencia</span><h1>Registros y certificaciones</h1><p>Operamos bajo estrictos estándares de cumplimiento normativo ambiental.</p></div></div><section class="sec-bg" style="background:var(--stone)"><div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1600&q=80')"></div><div class="section-inner"><div style="max-width:720px;margin:0 auto;text-align:center" class="fade-up"><div style="background:white;border-radius:var(--r-lg);padding:48px 40px;box-shadow:var(--shadow)"><div style="width:72px;height:72px;background:var(--green-3);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--green)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div><h2 style="font-size:22px;font-weight:700;margin-bottom:16px;color:var(--text-dark)">Documentación y permisos vigentes</h2><p style="font-size:15px;color:var(--text-mid);line-height:1.75;margin-bottom:28px">Todos nuestros vehículos y operaciones cuentan con permisos y registros de las principales autoridades competentes, garantizando el cumplimiento normativo ambiental en cada servicio.</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:32px"><span style="background:var(--green-3);color:var(--green);font-size:13px;font-weight:600;padding:8px 18px;border-radius:50px;border:1px solid rgba(26,124,74,.15)">MINAM</span><span style="background:var(--green-3);color:var(--green);font-size:13px;font-weight:600;padding:8px 18px;border-radius:50px;border:1px solid rgba(26,124,74,.15)">MTC</span><span style="background:var(--green-3);color:var(--green);font-size:13px;font-weight:600;padding:8px 18px;border-radius:50px;border:1px solid rgba(26,124,74,.15)">Municipalidad Provincial</span><span style="background:var(--green-3);color:var(--green);font-size:13px;font-weight:600;padding:8px 18px;border-radius:50px;border:1px solid rgba(26,124,74,.15)">Registro EO-RS</span><span style="background:var(--green-3);color:var(--green);font-size:13px;font-weight:600;padding:8px 18px;border-radius:50px;border:1px solid rgba(26,124,74,.15)">Normativa Ambiental</span></div><a href="#" class="btn-main" style="display:inline-flex" onclick="showPage('contacto');return false">Solicitar documentación</a></div></div></div></section></div>
+<div class="page" id="page-contacto"><div class="page-header" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/04/compactadoras_Corcelip_web-1024x745-2.jpg')"><div class="page-header-content"><span class="sec-tag">Hablemos</span><h1>Contáctenos</h1><p>Disponibles 24 horas para atender su requerimiento.</p></div></div><section class="sec-bg" style="background:white"><div class="sec-bg-img" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80')"></div><div class="section-inner"><div class="contact-grid"><div class="fade-up"><h3 style="font-size:20px;font-weight:700;margin-bottom:28px;color:var(--text-dark)">Información de contacto</h3><div class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div><div><div class="c-item-label">Teléfono</div><a href="tel:016988256">(01) 698-8256</a></div></div><div class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div><div class="c-item-label">Correo electrónico</div><a href="mailto:comercial@corcelip.pe">comercial@corcelip.pe</a></div></div><div class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><div><div class="c-item-label">Dirección</div><a href="https://maps.app.goo.gl/qkP6jXfsTXCjoxKB9" target="_blank">Av. Los Cisnes Mz. G2, Lt. 18, Urb. El Club II Etapa, CP Santa María de Huachipa, Lurigancho.</a></div></div><div class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div><div><div class="c-item-label">Redes sociales</div><a href="https://www.facebook.com/corcelip" target="_blank">Facebook / corcelip</a></div></div><div class="social-row"><a href="https://www.facebook.com/corcelip" target="_blank" class="social-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>Facebook</a><a href="https://wa.me/5116988256" target="_blank" class="social-btn" style="color:var(--teal)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.117 1.524 5.849L0 24l6.335-1.507A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.031-1.393l-.361-.214-3.74.889.943-3.63-.235-.374A9.793 9.793 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>WhatsApp</a></div></div><div class="fade-up delay-1"><h3 style="font-size:20px;font-weight:700;margin-bottom:28px;color:var(--text-dark)">Envíenos un mensaje</h3><div class="form-row-double"><div class="form-row" style="margin-bottom:0"><label>Nombre</label><input type="text" class="form-input" placeholder="Tu nombre completo" id="f-nombre"></div><div class="form-row" style="margin-bottom:0"><label>Teléfono</label><input type="tel" class="form-input" placeholder="Número de contacto" id="f-tel"></div></div><div class="form-row" style="margin-top:18px"><label>Correo electrónico</label><input type="email" class="form-input" placeholder="tu@correo.com" id="f-email"></div><div class="form-row"><label>Servicio de interés</label><select class="form-input" id="f-asunto"><option value="">Selecciona un servicio...</option><option>Recolección de residuos sólidos</option><option>Transporte y disposición final</option><option>Recojo de malezas</option><option>Planes de sensibilización ambiental</option><option>Asesoría especializada</option><option>Información general</option></select></div><div class="form-row"><label>Mensaje</label><textarea class="form-input" placeholder="Cuéntenos sobre su requerimiento..." id="f-msg"></textarea></div><button class="btn-submit" onclick="submitForm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>Enviar mensaje</button><div class="form-success" id="form-success">✓ Mensaje enviado correctamente. Nos pondremos en contacto muy pronto.</div></div></div></div></section></div>
+
+<!-- MAPA -->
+<div id="global-map-section"><div class="map-bar"><div class="map-bar-left"><div class="map-bar-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><div class="map-bar-text"><strong>Nuestra ubicación</strong><p>Av. Los Cisnes Mz. G2, Lt. 18, Urb. El Club II Etapa, CP Santa María de Huachipa, Lurigancho.</p></div></div><a href="https://maps.app.goo.gl/qkP6jXfsTXCjoxKB9" target="_blank" class="map-bar-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>Abrir en Google Maps</a></div><div class="global-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.353930213717!2d-76.94345582388449!3d-12.019137241389142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5c39477e5bd%3A0xe84628d64ab692f6!2sCORPORACION%20CENTRAL%20LIMA%20PERU%20-%20CORCELIP!5e0!3m2!1ses-419!2spe!4v1776556739144!5m2!1ses-419!2spe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Corcelip SAC — Huachipa, Lurigancho" allowfullscreen></iframe></div></div>
+
+<!-- FOOTER con logo URL arriba del texto (COLORES ORIGINALES) -->
+<footer id="global-footer">
+  <div class="footer-bg"></div>
+  <div class="footer-overlay"></div>
+  <div class="footer-grain"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <!-- Logo URL añadido arriba del texto - SIN FILTROS, COLORES ORIGINALES -->
+      <div class="footer-logo-wrap">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/04/logo_corcelip-1.jpg" alt="Corcelip" class="footer-logo-img">
+      </div>
+      <p>Somos especialistas en gestión integral de residuos. Contamos con personal capacitado, sistema de monitoreo on-line y brindamos atención personalizada las 24 horas del día.</p>
+      <div class="fci"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:016988256">(01) 698-8256</a></div>
+      <div class="fci"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:comercial@corcelip.pe">comercial@corcelip.pe</a></div>
+      <div class="fci"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><a href="https://maps.app.goo.gl/qkP6jXfsTXCjoxKB9" target="_blank">Av. Los Cisnes Mz. G2, Lt. 18, Urb. El Club II Etapa, CP Santa María de Huachipa, Lurigancho.</a></div>
+      <div class="fci"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg><a href="https://www.facebook.com/corcelip" target="_blank">Facebook / corcelip</a></div>
+    </div>
+    <div class="footer-right">
+      <h5 style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.1px;margin-bottom:18px">Horario de atención</h5>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px 22px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13.5px"><span style="color:rgba(255,255,255,.65)">Lunes — Viernes</span><span style="color:white;font-weight:600">8:00 — 18:00</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13.5px"><span style="color:rgba(255,255,255,.65)">Sábados</span><span style="color:white;font-weight:600">8:00 — 14:00</span></div>
+        <div style="height:1px;background:rgba(255,255,255,.1);margin:12px 0"></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;background:#5dde8a;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span><span style="color:#5dde8a;font-weight:600">Emergencias: disponibles 24/7</span></div>
+      </div>
+      <p class="footer-social-title">Síguenos</p>
+      <div style="display:flex;gap:10px"><a href="https://www.facebook.com/corcelip" target="_blank" class="fsoc"><svg viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://wa.me/5116988256" target="_blank" class="fsoc"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.117 1.524 5.849L0 24l6.335-1.507A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.031-1.393l-.361-.214-3.74.889.943-3.63-.235-.374A9.793 9.793 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg></a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 Corcelip S.A.C. — Todos los derechos reservados. Corporación Central Lima Perú S.A.C.</p><div class="footer-social"><a href="https://www.facebook.com/corcelip" target="_blank" class="fsoc"><svg viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://wa.me/5116988256" target="_blank" class="fsoc"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.117 1.524 5.849L0 24l6.335-1.507A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.031-1.393l-.361-.214-3.74.889.943-3.63-.235-.374A9.793 9.793 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg></a></div></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5116988256" target="_blank" title="WhatsApp Corcelip"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.117 1.524 5.849L0 24l6.335-1.507A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.031-1.393l-.361-.214-3.74.889.943-3.63-.235-.374A9.793 9.793 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg><span class="wa-tooltip">Hola 👋 ¿En qué podemos ayudarte?</span></a>
+
+<script>
+const hphotoCaptions=[{title:'Recolección eficiente',sub:'Flota con GPS en tiempo real'},{title:'Transporte especializado',sub:'Compactadoras y barandas modernas'},{title:'Gestión ambiental',sub:'Compromiso con el medio ambiente'}];
+let hphotoCur=0,hphotoIntv;
+function hphotoGoTo(n){hphotoCur=n;document.getElementById('hphotoTrack').style.transform=`translateX(-${n*100}%)`;document.querySelectorAll('.hphoto-dot').forEach((d,i)=>d.classList.toggle('active',i===n));document.getElementById('hphoto-cap-title').textContent=hphotoCaptions[n].title;document.getElementById('hphoto-cap-sub').textContent=hphotoCaptions[n].sub;}
+function hphotoSlide(dir){hphotoGoTo((hphotoCur+dir+3)%3);clearInterval(hphotoIntv);hphotoIntv=setInterval(()=>hphotoGoTo((hphotoCur+1)%3),4500);}
+hphotoIntv=setInterval(()=>hphotoGoTo((hphotoCur+1)%3),4500);
+const ITEMS=[{t:'Sistema de monitoreo',s:'Seguimiento GPS en tiempo real'},{t:'Cumplimiento normativo',s:'MINAM, MTC y municipalidades'},{t:'Atención 24 horas',s:'Los 365 días del año'},{t:'Personal capacitado',s:'Equipo calificado y certificado'},{t:'Flota actualizada',s:'Compactadoras, barandas y volquetes'},{t:'Cobertura nacional',s:'Lima y provincias'},{t:'Desde 2011',s:'Más de 13 años de experiencia'},{t:'Sector público y privado',s:'Municipalidades y empresas'}];
+(function(){let h='';for(let r=0;r<2;r++) ITEMS.forEach(i=>{h+=`<span class="ticker-item"><span class="ticker-dot"></span><strong>${i.t}</strong> <span style="color:rgba(255,255,255,.55)">—</span> ${i.s}</span><span class="ticker-sep">·</span>`;});document.getElementById('ticker').innerHTML=h;})();
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));const m=document.querySelector(`.nav-links a[onclick*="'${id}'"]`);if(m)m.classList.add('active');document.getElementById('mobileMenu').classList.remove('open');document.getElementById('ham').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});setTimeout(triggerAnim,120);}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('ham').classList.toggle('open');}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);});
+function triggerAnim(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el));}
+triggerAnim();
+function submitForm(){const n=document.getElementById('f-nombre').value;const e=document.getElementById('f-email').value;if(!n||!e){alert('Por favor complete nombre y correo electrónico.');return;}document.getElementById('form-success').style.display='block';['f-nombre','f-email','f-tel','f-msg','f-asunto'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});setTimeout(()=>{document.getElementById('form-success').style.display='none';},5000);}
+let diffCur=0;function diffGoTo(n){diffCur=n;document.getElementById('diffTrack').style.transform=`translateX(-${n*100}%)`;document.querySelectorAll('.diff-slider-dot').forEach((d,i)=>d.classList.toggle('active',i===n));}function diffSlide(dir){diffGoTo((diffCur+dir+3)%3)}setInterval(()=>diffSlide(1),4000);
+document.addEventListener('click',e=>{const m=document.getElementById('mobileMenu'),h=document.getElementById('ham');if(m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target)){m.classList.remove('open');h.classList.remove('open');}});
+</script>
+</body>
+</html>
